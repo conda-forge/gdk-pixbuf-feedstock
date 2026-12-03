@@ -50,11 +50,11 @@ if [[ "$CONDA_BUILD_CROSS_COMPILATION" == "1" ]]; then
     export LDFLAGS=${LDFLAGS//$PREFIX/$BUILD_PREFIX}
     export PKG_CONFIG_PATH=${BUILD_PREFIX}/lib/pkgconfig
 
-    # Unset them as we're ok with builds that are either slow or non-portable
+    # Keep CPPFLAGS for system include settings
+    export CPPFLAGS=${CPPFLAGS//$PREFIX/$BUILD_PREFIX}
     unset CFLAGS
-    unset CPPFLAGS
+
     export host_alias=$build_alias
-    export PKG_CONFIG_PATH=$BUILD_PREFIX/lib/pkgconfig
 
     meson setup native-build \
         "${meson_config_args[@]}" \
