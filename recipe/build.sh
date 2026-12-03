@@ -97,3 +97,9 @@ if [[ "$CONDA_BUILD_CROSS_COMPILATION" == "1" ]]; then
   cp -vap introspection/typelib/* $PREFIX/lib/girepository-1.0/
   cp -vap introspection/gir/* $PREFIX/share/gir-1.0/
 fi
+
+# Since we're based on rattler-build, we need to manually install the post-link
+# script.
+
+cp $RECIPE_DIR/post-link.sh $PREFIX/bin/.gdk-pixbuf-post-link.sh
+chmod +x $PREFIX/bin/.gdk-pixbuf-post-link.sh
