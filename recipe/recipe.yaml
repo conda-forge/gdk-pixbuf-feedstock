@@ -34,6 +34,7 @@ requirements:
         - zlib
   host:
     - glib
+    - libgirepository
     - if: not linux
       then:
         - libintl-devel
@@ -49,6 +50,9 @@ requirements:
     - ${{ pin_subpackage('gdk-pixbuf', upper_bound='x') }}
   ignore_run_exports:
     from_package:
+      # Needed to generate introspection files during build, but not
+      # actually at runtime.
+      - libgirepository
       # while zlib isn't linked to at build time. it does appear
       # in the pkgconfig file. Without this build system
       # tries to include zlib from the build environment
