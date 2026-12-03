@@ -44,3 +44,9 @@ if errorlevel 1 exit 1
 
 ninja -C builddir install -j %CPU_COUNT%
 if errorlevel 1 exit 1
+
+:: Since we're based on rattler-build, we need to manually install the post-link
+:: script.
+
+mkdir %PREFIX%\Scripts
+copy %RECIPE_DIR%\post-link.bat %PREFIX%\Scripts\.gdk-pixbuf-post-link.bat

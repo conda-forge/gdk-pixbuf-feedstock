@@ -14,7 +14,7 @@ source:
   sha256: 919f529512961a12e81cd4b4b466a48c3933469e7f9a310c6513cd4fb252ba3c
 
 build:
-  number: 3
+  number: 4
 
 requirements:
   build:
@@ -34,6 +34,7 @@ requirements:
         - zlib
   host:
     - glib
+    - libgirepository
     - if: not linux
       then:
         - libintl-devel
@@ -49,6 +50,9 @@ requirements:
     - ${{ pin_subpackage('gdk-pixbuf', upper_bound='x') }}
   ignore_run_exports:
     from_package:
+      # Needed to generate introspection files during build, but not
+      # actually at runtime.
+      - libgirepository
       # while zlib isn't linked to at build time. it does appear
       # in the pkgconfig file. Without this build system
       # tries to include zlib from the build environment
@@ -85,6 +89,13 @@ tests:
           - if: unix
             then: lib/libgdk_pixbuf-2.0.*
             else: Library/bin/gdk_pixbuf-2.0-0.dll
+
+          # For the time being, other packages that install gdk-pixbuf loaders rely
+          # on these post-link scripts existing under these specific paths. They
+          # shouldn't be removed without working out a migration path.
+          - if: unix
+            then: bin/.gdk-pixbuf-post-link.sh
+            else: Scripts/.gdk-pixbuf-post-link.bat
 
 about:
   homepage: https://developer.gnome.org/gdk-pixbuf/

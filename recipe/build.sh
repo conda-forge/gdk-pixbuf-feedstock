@@ -50,11 +50,11 @@ if [[ "$CONDA_BUILD_CROSS_COMPILATION" == "1" ]]; then
     export LDFLAGS=${LDFLAGS//$PREFIX/$BUILD_PREFIX}
     export PKG_CONFIG_PATH=${BUILD_PREFIX}/lib/pkgconfig
 
-    # Unset them as we're ok with builds that are either slow or non-portable
+    # Keep CPPFLAGS for system include settings
+    export CPPFLAGS=${CPPFLAGS//$PREFIX/$BUILD_PREFIX}
     unset CFLAGS
-    unset CPPFLAGS
+
     export host_alias=$build_alias
-    export PKG_CONFIG_PATH=$BUILD_PREFIX/lib/pkgconfig
 
     meson setup native-build \
         "${meson_config_args[@]}" \
@@ -97,3 +97,9 @@ if [[ "$CONDA_BUILD_CROSS_COMPILATION" == "1" ]]; then
   cp -vap introspection/typelib/* $PREFIX/lib/girepository-1.0/
   cp -vap introspection/gir/* $PREFIX/share/gir-1.0/
 fi
+
+# Since we're based on rattler-build, we need to manually install the post-link
+# script.
+
+cp $RECIPE_DIR/post-link.sh $PREFIX/bin/.gdk-pixbuf-post-link.sh
+chmod +x $PREFIX/bin/.gdk-pixbuf-post-link.sh
